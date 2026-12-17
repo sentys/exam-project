@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель – Библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/input.css" />
+  <script type="module" src="./js/books.js"></script>
+</head>
+<body class="min-h-screen bg-bg font-main text-text px-4 py-8">
+  <div class="max-w-4xl mx-auto">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold">Управление книгами</h1>
+      <button id="logout-btn"
+        class="h-10 px-4 font-semibold text-surface bg-primary rounded-lg cursor-pointer hover:brightness-90">
+        Выйти
+      </button>
+    </header>
+
+    <p id="access-message"
+       class="hidden mb-4 px-3 py-2 text-sm font-semibold text-danger bg-danger/10 border border-danger rounded-lg"
+       role="alert"></p>
+
+    <section id="admin-content" class="hidden">
+      <form id="book-form"
+        class="grid grid-cols-1 md:grid-cols-5 gap-3 p-4 mb-6 bg-surface border border-accent rounded-lg">
+        <input class="h-10 px-3 bg-surface border border-accent rounded-lg" type="text"
+          id="title" placeholder="Название" required />
+        <input class="h-10 px-3 bg-surface border border-accent rounded-lg" type="text"
+          id="author" placeholder="Автор" required />
+        <input class="h-10 px-3 bg-surface border border-accent rounded-lg" type="number"
+          id="year" placeholder="Год" min="1" max="2100" required />
+        <input class="h-10 px-3 bg-surface border border-accent rounded-lg" type="text"
+          id="genre" placeholder="Жанр" required />
+        <button class="h-10 px-4 font-semibold text-surface bg-primary rounded-lg cursor-pointer hover:brightness-90"
+          type="submit">Добавить</button>
+      </form>
+
+      <div class="overflow-x-auto bg-surface border border-accent rounded-lg">
+        <table class="w-full text-sm">
+          <thead class="bg-accent/40">
+            <tr>
+              <th class="p-2 text-left">Название</th>
+              <th class="p-2 text-left">Автор</th>
+              <th class="p-2 text-left">Год</th>
+              <th class="p-2 text-left">Жанр</th>
+              <th class="p-2 text-center">Действия</th>
+            </tr>
+          </thead>
+          <tbody id="books-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
